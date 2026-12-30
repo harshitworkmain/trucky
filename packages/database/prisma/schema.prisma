@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  shipper
+  carrier
+  admin
+}
+
+enum VehicleType {
+  SCV
+  LCV
+  ICV
+  MCV
+  HCV
+  MultiAxle
+}
+
+enum LoadStatus {
+  draft
+  available
+  booked
+  in_transit
+  delivered
+  cancelled
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  picked_up
+  in_transit
+  delivered
+  cancelled
+}
+
+enum PaymentStatus {
+  pending
+  processing
+  completed
+  failed
+  refunded
+}
+
+model User {
+  id                   String           @id @default(uuid())
+  name                 String
+  email                String           @unique
+  phone                String           @unique
+  password_hash        String
+  language_preference  String           @default("en")
+  role                 UserRole
+  created_at           DateTime         @default(now())
+  shipper_profile      ShipperProfile?
+  carrier_profile      CarrierProfile?
+  reviews              Review[]
+
+  @@map("users")
+}
+
+model ShipperProfile {
+  id             String   @id @default(uuid())
+  user_id        String   @unique
+  company_name   String
+  gstin          String?
+  address        String
+  industry_type  String?
+  is_verified    Boolean  @default(false)
+  user           User     @relation(fields: [user_id], references: [id])
+  loads          Load[]
+
+  @@map("shipper_profiles")
+}
+
+model CarrierProfile {
+  id              String    @id @default(uuid())
+  user_id         String    @unique
+  company_name    String
+  fleet_size      Int       @default(0)
+  operating_areas String[]
+  is_verified     Boolean   @default(false)
+  user            User      @relation(fields: [user_id], references: [id])
+  vehicles        Vehicle[]
+  bookings        Booking[]
+
+  @@map("carrier_profiles")
+}
+
+model Vehicle {
+  id                 String         @id @default(uuid())
+  carrier_id         String
+  type               VehicleType
+  registration_number String
+  capacity           Float
+  gps_enabled        Boolean        @default(false)
+  carrier            CarrierProfile @relation(fields: [carrier_id], references: [id])
+  bookings           Booking[]
+
+  @@map("vehicles")
+}
+
+model Load {
+  id            String     @id @default(uuid())
+  shipper_id    String
+  origin        String
+  destination   String
+  weight        Float
+  volume        Float?
+  vehicle_type  VehicleType
+  status        LoadStatus @default(draft)
+  created_at    DateTime   @default(now())
+  shipper       ShipperProfile @relation(fields: [shipper_id], references: [id])
+  bookings      Booking[]
+
+  @@map("loads")
+}
+
+model Booking {
+  id           String        @id @default(uuid())
+  load_id      String
+  carrier_id   String
+  vehicle_id   String
+  status       BookingStatus @default(pending)
+  quoted_price Float?
+  final_price  Float?
+  created_at   DateTime      @default(now())
+  load         Load          @relation(fields: [load_id], references: [id])
+  carrier      CarrierProfile @relation(fields: [carrier_id], references: [id])
+  vehicle      Vehicle       @relation(fields: [vehicle_id], references: [id])
+  eway_bill    EwayBill?
+  payment      Payment?
+  tracking     Tracking[]
+
+  @@map("bookings")
+}
+
+model EwayBill {
+  id                String   @id @default(uuid())
+  booking_id        String   @unique
+  eway_bill_number  String
+  valid_until       DateTime
+  generated_at      DateTime @default(now())
+  booking           Booking  @relation(fields: [booking_id], references: [id])
+
+  @@map("eway_bills")
+}
+
+model Payment {
+  id          String        @id @default(uuid())
+  booking_id  String        @unique
+  amount      Float
+  method      String
+  status      PaymentStatus @default(pending)
+  paid_at     DateTime?
+  booking     Booking       @relation(fields: [booking_id], references: [id])
+
+  @@map("payments")
+}
+
+model Tracking {
+  id          String   @id @default(uuid())
+  booking_id  String
+  lat         Float
+  lng         Float
+  timestamp   DateTime @default(now())
+  status      String?
+  booking     Booking  @relation(fields: [booking_id], references: [id])
+
+  @@map("tracking")
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  booking_id  String
+  reviewer_id String
+  rating      Int
+  comment     String?
+  created_at  DateTime @default(now())
+  user        User     @relation(fields: [reviewer_id], references: [id])
+
+  @@map("reviews")
+}

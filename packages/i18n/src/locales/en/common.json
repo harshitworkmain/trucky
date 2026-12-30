@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Trucky",
+    "tagline": "Your Freight, Our Network"
+  },
+  "nav": {
+    "home": "Home",
+    "loads": "Loads",
+    "bookings": "Bookings",
+    "tracking": "Tracking",
+    "payments": "Payments",
+    "settings": "Settings"
+  },
+  "load": {
+    "create": "Create Load",
+    "origin": "Origin",
+    "destination": "Destination",
+    "weight": "Weight (kg)",
+    "vehicleType": "Vehicle Type",
+    "status": {
+      "draft": "Draft",
+      "available": "Available",
+      "booked": "Booked",
+      "in_transit": "In Transit",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  },
+  "booking": {
+    "create": "Create Booking",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "picked_up": "Picked Up",
+      "in_transit": "In Transit",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  }
+}

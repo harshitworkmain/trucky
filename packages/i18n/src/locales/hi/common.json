@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "ट्रकी",
+    "tagline": "आपका माल, हमारा नेटवर्क"
+  },
+  "nav": {
+    "home": "होम",
+    "loads": "लोड",
+    "bookings": "बुकिंग",
+    "tracking": "ट्रैकिंग",
+    "payments": "भुगतान",
+    "settings": "सेटिंग्स"
+  },
+  "load": {
+    "create": "लोड बनाएं",
+    "origin": "उत्पत्ति",
+    "destination": "गंतव्य",
+    "weight": "वजन (किलोग्राम)",
+    "vehicleType": "वाहन का प्रकार",
+    "status": {
+      "draft": "ड्राफ्ट",
+      "available": "उपलब्ध",
+      "booked": "बुक किया गया",
+      "in_transit": "रास्ते में",
+      "delivered": "वितरित",
+      "cancelled": "रद्द"
+    }
+  },
+  "booking": {
+    "create": "बुकिंग बनाएं",
+    "status": {
+      "pending": "लंबित",
+      "confirmed": "पुष्टि",
+      "picked_up": "उठाया गया",
+      "in_transit": "रास्ते में",
+      "delivered": "वितरित",
+      "cancelled": "रद्द"
+    }
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "register": "रजिस्टर",
+    "logout": "लॉगआउट"
+  }
+}

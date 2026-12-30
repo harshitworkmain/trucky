@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Trucky Desi Truck Art Palette */
+  --color-truck-green: #1B5E20;
+  --color-truck-green-light: #2E7D32;
+  --color-truck-green-dark: #0D3B12;
+  --color-navy: #0D1B3E;
+  --color-navy-light: #1A2F5A;
+  --color-marigold: #F9A825;
+  --color-marigold-light: #FFD54F;
+  --color-truck-orange: #E65100;
+  --color-truck-orange-light: #FF6D00;
+  --color-sand: #FFF8E1;
+  --color-sand-dark: #F5E6C8;
+  --color-charcoal: #212121;
+  --color-steel: #757575;
+  --color-success: #2E7D32;
+  --color-warning: #F57F17;
+  --color-error: #C62828;
+  --color-info: #1565C0;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+}
+
+:root {
+  --background: #FFF8E1;
+  --foreground: #212121;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Desi Truck Art Decorative Border */
+.desi-border {
+  background: repeating-linear-gradient(
+    45deg,
+    #F9A825 0px,
+    #F9A825 10px,
+    #E65100 10px,
+    #E65100 20px,
+    #1B5E20 20px,
+    #1B5E20 30px
+  );
+  height: 6px;
+}
+
+/* Truck Art Triangle Pattern */
+.truck-pattern-top {
+  background-image:
+    linear-gradient(135deg, #F9A825 25%, transparent 25%),
+    linear-gradient(225deg, #F9A825 25%, transparent 25%);
+  background-size: 20px 10px;
+  background-position: 0 0;
+  height: 10px;
+}
+
+.truck-pattern-bottom {
+  background-image:
+    linear-gradient(315deg, #1B5E20 25%, transparent 25%),
+    linear-gradient(45deg, #1B5E20 25%, transparent 25%);
+  background-size: 20px 10px;
+  background-position: 0 0;
+  height: 10px;
+}
+
+/* Hero Gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #0D1B3E 0%, #1B5E20 50%, #E65100 100%);
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(13, 27, 62, 0.15);
+}
+
+/* Button Styles */
+.btn-primary {
+  background: #1B5E20;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  background: #2E7D32;
+}
+
+.btn-secondary {
+  background: #0D1B3E;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-secondary:hover {
+  background: #1A2F5A;
+}
+
+.btn-accent {
+  background: #E65100;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-accent:hover {
+  background: #FF6D00;
+}
